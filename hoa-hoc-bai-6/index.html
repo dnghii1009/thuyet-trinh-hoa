@@ -82,6 +82,38 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(40px,5vw,70px);line-height:1.08;lette
 .fullscreen{font-size:12px;padding:9px 12px;border:1px solid var(--line);background:white;border-radius:6px;color:var(--muted);font-weight:800}
 @media(max-width:760px){.deck{grid-template-rows:54px 1fr 60px}.topbar,.bottombar{padding:0 12px}.topmeta{display:none}.stage{padding:8px}.slide{width:calc(100vw - 24px);height:calc(100vh - 140px);min-height:0;padding:28px 24px;overflow:auto}.grid2{grid-template-columns:1fr;gap:12px}.cards{grid-template-columns:1fr 1fr;gap:9px}.info-card{padding:13px;min-height:0}.cover:before{right:-120px;top:260px;width:250px;height:250px}.cover:after,.flame-art{display:none}.cover{background:#fffdf7}.footer-note{left:24px}.toc{right:8px}.lead{font-size:15px}.answers{grid-template-columns:1fr}.hint{display:none!important}}
 @media(max-height:600px){.slide{height:calc(100vh - 125px);padding-top:25px;padding-bottom:25px}.footer-note{bottom:12px}.stage{padding:8px}}
+@media(max-width:760px){
+.deck{grid-template-rows:54px minmax(0,1fr) 64px;height:100dvh}
+.topbar,.bottombar{padding:0 12px}
+.stage{min-height:0;padding:6px;overflow:hidden;touch-action:pan-y}
+.slide{width:calc(100vw - 20px);height:calc(100% - 8px);min-height:0;padding:30px 20px 28px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+.slide h1{font-size:clamp(28px,8vw,42px)}
+.slide h2{font-size:clamp(23px,6.5vw,32px)}
+.slide .lead{font-size:14px;line-height:1.55}
+.slide .sub{font-size:12px}
+.bottombar{justify-content:center;gap:12px}
+.bottombar .hint{display:none!important}
+.controls{display:flex;align-items:center;gap:14px}
+.ctrl{width:44px;height:44px;border-radius:50%;font-size:21px;touch-action:manipulation}
+.counter{font-size:13px;min-width:65px}
+.cards{grid-template-columns:1fr 1fr;gap:9px}
+.info-card{padding:13px;min-height:0}
+.grid2{grid-template-columns:1fr;gap:12px}
+.answers{grid-template-columns:1fr}
+.match-board{grid-template-columns:1fr 1fr;gap:8px}
+.match-btn{font-size:11px;padding:9px;min-height:62px}
+.toc{right:8px;z-index:4}
+.cover:before{right:-120px;top:260px;width:250px;height:250px}
+.cover:after,.flame-art{display:none}
+.cover{background:#fffdf7}
+.footer-note{left:20px;bottom:12px}
+}
+@media(max-height:650px) and (max-width:760px){
+.deck{grid-template-rows:48px minmax(0,1fr) 58px}
+.slide{padding-top:20px;padding-bottom:20px}
+.slide h2{font-size:24px;margin-bottom:9px}
+.slide .lead{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -157,6 +189,10 @@ slides.forEach((_,i)=>{const b=document.createElement('button');b.title='Slide '
 const dots=[...toc.children];
 function go(n){n=Math.max(0,Math.min(slides.length-1,n));if(n===current)return;slides[current].classList.remove('active');slides[current].classList.toggle('exit-left',n>current);const old=current;current=n;slides.forEach((s,i)=>{s.classList.toggle('active',i===current);if(i!==current)s.classList.remove('exit-left')});dots.forEach((d,i)=>d.classList.toggle('active',i===current));counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');bar.style.width=((current+1)/slides.length*100)+'%';}
 document.getElementById('prev').addEventListener('click',()=>go(current-1));document.getElementById('next').addEventListener('click',()=>go(current+1));
+let pointerStartX=0,pointerStartY=0;
+stage.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;pointerStartX=e.clientX;pointerStartY=e.clientY;},{passive:true});
+stage.addEventListener('pointerup',e=>{if(!pointerStartX)return;const dx=e.clientX-pointerStartX,dy=e.clientY-pointerStartY;pointerStartX=0;pointerStartY=0;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25){if(e.target.closest('button,a,input,textarea,select'))return;go(current+(dx<0?1:-1));}},{passive:true});
+stage.addEventListener('click',e=>{const nav=e.target.closest('[data-slide-next],[data-slide-prev]');if(nav){go(current+(nav.hasAttribute('data-slide-next')?1:-1));}});
 let touchStartX=0,touchStartY=0;
 const stage=document.getElementById('stage');
 stage.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY},{passive:true});
@@ -175,11 +211,12 @@ function resetMatch(){chosenTerm=null;matchCount=0;document.querySelectorAll('.m
 document.getElementById('matchTerms').addEventListener('click',e=>{const b=e.target.closest('.match-btn');if(!b||b.disabled)return;document.querySelectorAll('#matchTerms .match-btn').forEach(x=>x.classList.remove('chosen'));chosenTerm=b.dataset.pair;b.classList.add('chosen');document.getElementById('matchStatus').textContent='Đã chọn: '+b.textContent+' · Chọn mô tả tương ứng!'});
 document.getElementById('matchDefs').addEventListener('click',e=>{const b=e.target.closest('.match-btn');if(!b||b.disabled||!chosenTerm)return;if(b.dataset.pair===chosenTerm){b.classList.add('matched');b.disabled=true;const term=document.querySelector('#matchTerms [data-pair="'+chosenTerm+'"]');term.classList.add('matched');term.disabled=true;matchCount++;document.getElementById('matchStatus').textContent=matchCount===3?'🎉 Tuyệt vời! Bạn đã ghép đúng cả 3 cặp!':'✨ Chính xác! Đã ghép đúng: '+matchCount+' / 3';chosenTerm=null;document.querySelectorAll('#matchTerms .match-btn').forEach(x=>x.classList.remove('chosen'))}else{document.getElementById('matchStatus').textContent='Chưa khớp rồi, thử lại nhé! 💛'}});
 document.getElementById('matchReset').addEventListener('click',resetMatch);resetMatch();
-\nconst quizBank=[{q:'Đại lượng nào là nhiệt độ thấp nhất để chất cháy tự cháy trong không khí mà không cần nguồn lửa?',a:['A. Điểm chớp cháy','B. Nhiệt độ ngọn lửa','C. Nhiệt độ tự bốc cháy','D. Nhiệt độ sôi'],correct:2,why:'Đúng! Chất cháy tự cháy trong không khí mà không cần nguồn lửa.'},{q:'Điểm chớp cháy của chất lỏng liên quan trực tiếp đến yếu tố nào?',a:['A. Hơi chất lỏng gặp nguồn lửa','B. Chất lỏng đông đặc','C. Nhiệt độ ngọn lửa cao nhất','D. Áp suất bằng 0'],correct:0,why:'Chính xác! Hơi chất lỏng cần đạt lượng đủ lớn và gặp nguồn lửa.'},{q:'Nhiệt độ ngọn lửa là gì?',a:['A. Nhiệt độ sôi của nhiên liệu','B. Nhiệt độ cao nhất do phản ứng đốt cháy tạo ra','C. Nhiệt độ thấp nhất để tự cháy','D. Nhiệt độ môi trường'],correct:1,why:'Chính xác! Đó là nhiệt độ cao nhất tạo ra bởi phản ứng đốt cháy.'}];
+
+const quizBank=[{q:'Đại lượng nào là nhiệt độ thấp nhất để chất cháy tự cháy trong không khí mà không cần nguồn lửa?',a:['A. Điểm chớp cháy','B. Nhiệt độ ngọn lửa','C. Nhiệt độ tự bốc cháy','D. Nhiệt độ sôi'],correct:2,why:'Đúng! Chất cháy tự cháy trong không khí mà không cần nguồn lửa.'},{q:'Điểm chớp cháy của chất lỏng liên quan trực tiếp đến yếu tố nào?',a:['A. Hơi chất lỏng gặp nguồn lửa','B. Chất lỏng đông đặc','C. Nhiệt độ ngọn lửa cao nhất','D. Áp suất bằng 0'],correct:0,why:'Chính xác! Hơi chất lỏng cần đạt lượng đủ lớn và gặp nguồn lửa.'},{q:'Nhiệt độ ngọn lửa là gì?',a:['A. Nhiệt độ sôi của nhiên liệu','B. Nhiệt độ cao nhất do phản ứng đốt cháy tạo ra','C. Nhiệt độ thấp nhất để tự cháy','D. Nhiệt độ môi trường'],correct:1,why:'Chính xác! Đó là nhiệt độ cao nhất tạo ra bởi phản ứng đốt cháy.'}];
 let quizIndex=0,quizScore=0,answered=false;
 function renderQuiz(){const q=quizBank[quizIndex];document.getElementById('question').textContent=(quizIndex+1)+'. '+q.q;document.getElementById('answers').innerHTML=q.a.map((a,i)=>'<button class="answer" data-c="'+i+'">'+a+'</button>').join('');document.getElementById('feedback').textContent='Câu '+(quizIndex+1)+' / '+quizBank.length+' · Điểm: '+quizScore;answered=false;let next=document.getElementById('nextQuiz');if(!next){next=document.createElement('button');next.id='nextQuiz';next.className='fullscreen';next.style.marginTop='12px';document.querySelector('.quiz').appendChild(next);next.addEventListener('click',()=>{if(!answered)return;if(quizIndex===quizBank.length-1){quizIndex=0;quizScore=0}else quizIndex++;renderQuiz()})}next.textContent=quizIndex===quizBank.length-1?'Làm lại từ đầu ↻':'Câu tiếp theo →';next.disabled=true}
 document.getElementById('answers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;const q=quizBank[quizIndex],ok=Number(b.dataset.c)===q.correct;if(ok)quizScore++;document.querySelectorAll('.answer').forEach((x,i)=>{x.disabled=true;if(i===q.correct)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});document.getElementById('feedback').textContent=(ok?'✓ '+q.why:'✕ Chưa đúng. '+q.why)+'  |  Điểm: '+quizScore+'/'+(quizIndex+1);document.getElementById('nextQuiz').disabled=false});
 renderQuiz();
-let tx=0;document.getElementById('stage').addEventListener('touchstart',e=>tx=e.changedTouches[0].clientX,{passive:true});document.getElementById('stage').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>70)go(current+(dx<0?1:-1))},{passive:true});
+
 </script>
 </body></html>
