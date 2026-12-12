@@ -17,6 +17,24 @@ button{font:inherit;cursor:pointer}
 .slide{width:min(1120px,calc(100vw - 80px));height:min(630px,calc((100vh - 160px)*.9));min-height:430px;position:absolute;background:var(--paper);border:1px solid #e4e7df;box-shadow:0 22px 65px #193a4d1a;border-radius:8px;overflow:hidden;padding:54px 66px;opacity:0;transform:translateX(70px) scale(.985);pointer-events:none;transition:opacity .42s ease,transform .48s cubic-bezier(.2,.75,.2,1)}
 .slide.active{opacity:1;transform:translateX(0) scale(1);pointer-events:auto;z-index:2}.slide.exit-left{transform:translateX(-70px) scale(.985);opacity:0}
 .slide:not(.cover)::before{content:"";position:absolute;left:0;top:0;width:100%;height:7px;background:linear-gradient(90deg,var(--blue) 0 34%,var(--yellow) 34% 48%,#dff8fc 48%);pointer-events:none}
+.slide:not(.cover)::after{content:"✦  ·  ✧";position:absolute;right:28px;top:20px;color:#f2c54e;font-size:17px;letter-spacing:8px;opacity:.8;pointer-events:none}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.flame-art{animation:bob 3s ease-in-out infinite}
+.flame-art:before{content:"•  •";position:absolute;z-index:3;top:105px;left:57px;color:#743d24;font-size:19px;letter-spacing:8px;font-weight:900}
+.flame-art:after{content:"⌣";position:absolute;z-index:3;top:126px;left:70px;color:#743d24;font-size:20px;font-weight:900}
+.sparkle{position:absolute;color:#f4c64d;font-size:20px;animation:twinkle 2s ease-in-out infinite;pointer-events:none}
+.sparkle.s1{right:8%;top:18%;animation-delay:.4s}.sparkle.s2{right:27%;bottom:18%;animation-delay:1s}
+.mascot-tip{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;background:#fff4d4;border:1px solid #f5dfa0;border-radius:20px;color:#86651a;font-size:11px;font-weight:800;margin:8px 0 0}
+.match-board{display:grid;grid-template-columns:1fr 1.35fr;gap:16px;margin-top:18px}
+.match-col{display:grid;gap:9px}
+.match-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:13px;text-align:left;color:var(--ink);font-size:13px;font-weight:700;min-height:55px;transition:.2s}
+.match-btn:hover{border-color:var(--blue);transform:translateY(-2px)}
+.match-btn.chosen{border:2px solid var(--blue);background:#eafaff}
+.match-btn.matched{border-color:#8bc9a8;background:#eaf7ef;color:#347b58;opacity:.85}
+.match-status{font-size:13px;font-weight:800;color:#087e9b;margin-top:12px;min-height:22px}
+.match-reset{margin-top:8px;border:0;border-radius:6px;background:var(--navy);color:white;padding:9px 14px;font-size:12px;font-weight:800}
+@media(max-width:760px){.match-board{grid-template-columns:1fr 1fr;gap:8px}.match-btn{font-size:11px;padding:9px}.slide:not(.cover)::after{right:14px;top:13px}}
 .kicker{display:flex;align-items:center;gap:10px;color:#0c9dbd;font-weight:900;letter-spacing:1.7px;text-transform:uppercase;font-size:12px;margin-bottom:17px}
 .kicker b{background:var(--yellow);color:var(--navy);padding:5px 9px;border-radius:5px}
 h1,h2,h3,p{margin-top:0}h1{font-size:clamp(40px,5vw,70px);line-height:1.08;letter-spacing:-2.8px;margin-bottom:20px;color:var(--navy)}h2{font-size:clamp(30px,3.5vw,46px);line-height:1.13;letter-spacing:-1.6px;color:var(--navy);margin-bottom:17px}h3{font-size:18px;color:var(--navy);margin-bottom:8px}.lead{font-size:18px;line-height:1.7;color:var(--muted);max-width:720px}.sub{font-size:13px;color:var(--muted);line-height:1.65}
@@ -45,7 +63,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(40px,5vw,70px);line-height:1.08;lette
 <main class="stage" id="stage">
 <section class="slide cover active">
 <div class="covertext"><div class="chapter">CHUYÊN ĐỀ HỌC TẬP · BÀI 06</div><h1>Điểm chớp cháy,<br><span>nhiệt độ ngọn lửa</span><br>& nhiệt độ tự bốc cháy</h1><p class="lead">Ba đại lượng giúp nhận biết đặc điểm cháy của nhiên liệu và đánh giá nguy cơ cháy nổ.</p><div style="margin-top:26px"><span class="tag">SLIDE THUYẾT TRÌNH TƯƠNG TÁC</span></div></div>
-<div class="flame-art"><div class="flame"></div></div><div class="footer-note">KÉO CẢ LỚP VÀO THẾ GIỚI CỦA SỰ CHÁY →</div>
+<div class="flame-art"><div class="flame"></div></div><span class="sparkle s1">✦</span><span class="sparkle s2">✧</span><div class="footer-note">KÉO CẢ LỚP VÀO THẾ GIỚI CỦA SỰ CHÁY →</div>
 </section>
 <section class="slide">
 <div class="kicker"><b>01</b> Mở đầu</div><h2>Vì sao cần hiểu về<br>nhiệt độ cháy?</h2><p class="lead">Ở trạm xăng có biển “Cấm lửa”. Nhưng điều gì khiến một số nhiên liệu dễ bắt cháy hơn những nhiên liệu khác?</p>
@@ -85,12 +103,20 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(40px,5vw,70px);line-height:1.08;lette
 </tbody></table></div><p class="note">Số liệu trích theo Bảng 6.3 trong trang tài liệu được cung cấp.</p><div class="footer-note">III · NHIỆT ĐỘ TỰ BỐC CHÁY</div>
 </section>
 <section class="slide">
-<div class="kicker"><b>08</b> Củng cố kiến thức</div><h2>Thử tài cả lớp!</h2><p class="sub">Chọn đáp án đúng cho câu hỏi dưới đây.</p>
+<div class="kicker"><b>08</b> Mini game</div><h2>Ghép đôi kiến thức!</h2><p class="sub">Chọn một khái niệm ở cột trái, sau đó chọn mô tả phù hợp ở cột phải.</p>
+<div class="mascot-tip">🔥 Bé Lửa nhắc: Ghép đúng cả 3 cặp nha!</div>
+<div class="match-board"><div class="match-col" id="matchTerms">
+<button class="match-btn" data-pair="flash">Điểm chớp cháy</button><button class="match-btn" data-pair="flame">Nhiệt độ ngọn lửa</button><button class="match-btn" data-pair="auto">Nhiệt độ tự bốc cháy</button>
+</div><div class="match-col" id="matchDefs">
+<button class="match-btn" data-pair="auto">Tự cháy trong không khí, không cần nguồn lửa.</button><button class="match-btn" data-pair="flash">Hơi chất cháy gặp nguồn lửa thì bùng cháy.</button><button class="match-btn" data-pair="flame">Nhiệt độ cao nhất do phản ứng đốt cháy tạo ra.</button>
+</div></div><div class="match-status" id="matchStatus">Đã ghép đúng: 0 / 3</div><button class="match-reset" id="matchReset">Chơi lại ↻</button><div class="footer-note">ÔN TẬP · GHÉP ĐÔI</div></section>
+<section class="slide">
+<div class="kicker"><b>09</b> Củng cố kiến thức</div><h2>Thử tài cả lớp!</h2><p class="sub">Chọn đáp án đúng cho câu hỏi dưới đây.</p>
 <div class="quiz"><h3 id="question">Đại lượng nào là nhiệt độ thấp nhất để chất cháy tự cháy trong không khí mà không cần nguồn lửa?</h3><div class="answers" id="answers"><button class="answer" data-c="0">A. Điểm chớp cháy</button><button class="answer" data-c="1">B. Nhiệt độ ngọn lửa</button><button class="answer" data-c="2">C. Nhiệt độ tự bốc cháy</button><button class="answer" data-c="3">D. Nhiệt độ sôi</button></div><div class="feedback" id="feedback" aria-live="polite"></div></div>
 <div class="compare"><div><h3>Điểm chớp cháy</h3><p class="sub">Có hơi nhiên liệu + có nguồn lửa.</p></div><div><h3>Nhiệt độ ngọn lửa</h3><p class="sub">Nhiệt độ cao nhất do phản ứng đốt cháy tạo ra.</p></div></div><div class="footer-note">ÔN TẬP · TƯƠNG TÁC</div>
 </section>
 <section class="slide">
-<div class="kicker"><b>09</b> Tổng kết</div><h2>Ghi nhớ 3 ý chính</h2>
+<div class="kicker"><b>10</b> Tổng kết</div><h2>Ghi nhớ 3 ý chính</h2>
 <div class="interaction-tip">✦ BẤM VÀO TỪNG Ô ĐỂ HIỆN GHI NHỚ</div><div class="cards"><div class="info-card"><div class="number" style="font-size:44px">01</div><h3>Điểm chớp cháy</h3><p class="sub">Nhiệt độ thấp nhất để hơi chất cháy bắt lửa khi gặp nguồn lửa.</p></div><div class="info-card"><div class="number" style="font-size:44px">02</div><h3>Nhiệt độ ngọn lửa</h3><p class="sub">Nhiệt độ cao nhất tạo ra bởi phản ứng đốt cháy.</p></div><div class="info-card"><div class="number" style="font-size:44px">03</div><h3>Nhiệt độ tự bốc cháy</h3><p class="sub">Nhiệt độ thấp nhất để chất cháy tự cháy, không cần nguồn lửa.</p></div></div>
 <div class="callout"><strong>Thông điệp:</strong> Hiểu các mốc nhiệt độ là một phần quan trọng để nhận biết nguy cơ và sử dụng nhiên liệu an toàn.</div><p class="lead" style="font-weight:800;color:var(--navy);margin-top:25px">Cảm ơn cô và các bạn đã lắng nghe!</p><div class="footer-note">HẾT BÀI · HÓA HỌC 10</div>
 </section>
@@ -112,7 +138,13 @@ const moreInfo={'Nhiên liệu':'Tính chất bay hơi và điểm chớp cháy 
 document.querySelectorAll('.info-card').forEach(card=>{const h=card.querySelector('h3')?.textContent.trim();const detail=moreInfo[h];if(detail){const extra=document.createElement('div');extra.className='card-extra';extra.textContent=detail;card.appendChild(extra)}card.addEventListener('click',()=>card.classList.toggle('selected'))});
 document.querySelectorAll('.compare>div').forEach(card=>card.addEventListener('click',()=>card.classList.toggle('selected')));
 document.querySelectorAll('tbody tr').forEach(row=>row.addEventListener('click',()=>row.classList.toggle('picked')));
-const quizBank=[{q:'Đại lượng nào là nhiệt độ thấp nhất để chất cháy tự cháy trong không khí mà không cần nguồn lửa?',a:['A. Điểm chớp cháy','B. Nhiệt độ ngọn lửa','C. Nhiệt độ tự bốc cháy','D. Nhiệt độ sôi'],correct:2,why:'Đúng! Chất cháy tự cháy trong không khí mà không cần nguồn lửa.'},{q:'Điểm chớp cháy của chất lỏng liên quan trực tiếp đến yếu tố nào?',a:['A. Hơi chất lỏng gặp nguồn lửa','B. Chất lỏng đông đặc','C. Nhiệt độ ngọn lửa cao nhất','D. Áp suất bằng 0'],correct:0,why:'Chính xác! Hơi chất lỏng cần đạt lượng đủ lớn và gặp nguồn lửa.'},{q:'Nhiệt độ ngọn lửa là gì?',a:['A. Nhiệt độ sôi của nhiên liệu','B. Nhiệt độ cao nhất do phản ứng đốt cháy tạo ra','C. Nhiệt độ thấp nhất để tự cháy','D. Nhiệt độ môi trường'],correct:1,why:'Chính xác! Đó là nhiệt độ cao nhất tạo ra bởi phản ứng đốt cháy.'}];
+
+let chosenTerm=null,matchCount=0;
+function resetMatch(){chosenTerm=null;matchCount=0;document.querySelectorAll('.match-btn').forEach(b=>{b.classList.remove('chosen','matched');b.disabled=false});document.getElementById('matchStatus').textContent='Đã ghép đúng: 0 / 3 · Chọn một khái niệm trước nhé!'}
+document.getElementById('matchTerms').addEventListener('click',e=>{const b=e.target.closest('.match-btn');if(!b||b.disabled)return;document.querySelectorAll('#matchTerms .match-btn').forEach(x=>x.classList.remove('chosen'));chosenTerm=b.dataset.pair;b.classList.add('chosen');document.getElementById('matchStatus').textContent='Đã chọn: '+b.textContent+' · Chọn mô tả tương ứng!'});
+document.getElementById('matchDefs').addEventListener('click',e=>{const b=e.target.closest('.match-btn');if(!b||b.disabled||!chosenTerm)return;if(b.dataset.pair===chosenTerm){b.classList.add('matched');b.disabled=true;const term=document.querySelector('#matchTerms [data-pair="'+chosenTerm+'"]');term.classList.add('matched');term.disabled=true;matchCount++;document.getElementById('matchStatus').textContent=matchCount===3?'🎉 Tuyệt vời! Bạn đã ghép đúng cả 3 cặp!':'✨ Chính xác! Đã ghép đúng: '+matchCount+' / 3';chosenTerm=null;document.querySelectorAll('#matchTerms .match-btn').forEach(x=>x.classList.remove('chosen'))}else{document.getElementById('matchStatus').textContent='Chưa khớp rồi, thử lại nhé! 💛'}});
+document.getElementById('matchReset').addEventListener('click',resetMatch);resetMatch();
+\nconst quizBank=[{q:'Đại lượng nào là nhiệt độ thấp nhất để chất cháy tự cháy trong không khí mà không cần nguồn lửa?',a:['A. Điểm chớp cháy','B. Nhiệt độ ngọn lửa','C. Nhiệt độ tự bốc cháy','D. Nhiệt độ sôi'],correct:2,why:'Đúng! Chất cháy tự cháy trong không khí mà không cần nguồn lửa.'},{q:'Điểm chớp cháy của chất lỏng liên quan trực tiếp đến yếu tố nào?',a:['A. Hơi chất lỏng gặp nguồn lửa','B. Chất lỏng đông đặc','C. Nhiệt độ ngọn lửa cao nhất','D. Áp suất bằng 0'],correct:0,why:'Chính xác! Hơi chất lỏng cần đạt lượng đủ lớn và gặp nguồn lửa.'},{q:'Nhiệt độ ngọn lửa là gì?',a:['A. Nhiệt độ sôi của nhiên liệu','B. Nhiệt độ cao nhất do phản ứng đốt cháy tạo ra','C. Nhiệt độ thấp nhất để tự cháy','D. Nhiệt độ môi trường'],correct:1,why:'Chính xác! Đó là nhiệt độ cao nhất tạo ra bởi phản ứng đốt cháy.'}];
 let quizIndex=0,quizScore=0,answered=false;
 function renderQuiz(){const q=quizBank[quizIndex];document.getElementById('question').textContent=(quizIndex+1)+'. '+q.q;document.getElementById('answers').innerHTML=q.a.map((a,i)=>'<button class="answer" data-c="'+i+'">'+a+'</button>').join('');document.getElementById('feedback').textContent='Câu '+(quizIndex+1)+' / '+quizBank.length+' · Điểm: '+quizScore;answered=false;let next=document.getElementById('nextQuiz');if(!next){next=document.createElement('button');next.id='nextQuiz';next.className='fullscreen';next.style.marginTop='12px';document.querySelector('.quiz').appendChild(next);next.addEventListener('click',()=>{if(!answered)return;if(quizIndex===quizBank.length-1){quizIndex=0;quizScore=0}else quizIndex++;renderQuiz()})}next.textContent=quizIndex===quizBank.length-1?'Làm lại từ đầu ↻':'Câu tiếp theo →';next.disabled=true}
 document.getElementById('answers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;const q=quizBank[quizIndex],ok=Number(b.dataset.c)===q.correct;if(ok)quizScore++;document.querySelectorAll('.answer').forEach((x,i)=>{x.disabled=true;if(i===q.correct)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});document.getElementById('feedback').textContent=(ok?'✓ '+q.why:'✕ Chưa đúng. '+q.why)+'  |  Điểm: '+quizScore+'/'+(quizIndex+1);document.getElementById('nextQuiz').disabled=false});
