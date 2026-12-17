@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoạt động tương tác | Hóa học 10 – Bài 6</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#102b46;--blue:#13b7dc;--cyan:#e8f9fc;--yellow:#ffc83d;--paper:#fffdf7;--ink:#18344d;--muted:#63778a;--line:#d9e6e9;--green:#32865f}
+*{box-sizing:border-box}body{margin:0;background:#edf4f5;color:var(--ink);font-family:"Be Vietnam Pro",Arial,sans-serif}
+header{height:66px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);position:sticky;top:0;z-index:3}
+.brand{font-weight:900;color:var(--navy);display:flex;gap:10px;align-items:center}.mark{background:var(--yellow);border-radius:10px;padding:8px 10px}
+a.back{color:#087f9c;text-decoration:none;font-size:13px;font-weight:800}
+main{max-width:1000px;margin:38px auto;padding:0 20px 60px}
+.hero{background:linear-gradient(120deg,#fffdf7 0 70%,#e2f8fc 70%);padding:36px;border-radius:14px;border:1px solid var(--line);box-shadow:0 15px 45px #102b4610}
+.kicker{color:#0b9fbd;font-size:12px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;letter-spacing:-1.8px;color:var(--navy);margin:12px 0}
+h2{font-size:28px;color:var(--navy);margin:0 0 10px}h3{color:var(--navy);margin:0 0 10px}
+p{line-height:1.65}.muted{color:var(--muted);font-size:14px}
+.pill{display:inline-block;background:#fff2c8;color:#856217;padding:7px 11px;border-radius:20px;font-size:11px;font-weight:900}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:25px;margin-top:22px;box-shadow:0 10px 30px #102b4609}
+.board{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin-top:18px}
+.col{display:grid;gap:10px}
+.choice{border:1px solid var(--line);background:white;border-radius:9px;padding:14px;text-align:left;font:700 13px inherit;color:var(--ink);min-height:58px;cursor:pointer;transition:.18s}
+.choice:hover{border-color:var(--blue);transform:translateY(-2px)}.choice.selected{border:2px solid var(--blue);background:#eafaff}.choice.done{border-color:#8bc9a8;background:#eaf7ef;color:#347b58}
+.status{font-size:13px;font-weight:800;color:#087e9b;margin-top:14px;min-height:24px}
+button.action{border:0;border-radius:8px;background:var(--navy);color:white;padding:11px 16px;font:800 13px inherit;cursor:pointer;margin-top:10px}
+.question{background:#f0fbfc;border:1px solid #c9edf2;border-radius:10px;padding:20px;margin-top:16px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.answer{border:1px solid #c9dce0;background:white;border-radius:8px;padding:13px;text-align:left;font:700 13px inherit;color:var(--ink);cursor:pointer}
+.answer:hover{border-color:var(--blue);background:#e4f9fc}.answer.correct{background:#e5f6ed;border-color:#52b58b}.answer.wrong{background:#fff0e9;border-color:#e99a72}
+.feedback{font-size:13px;font-weight:800;min-height:24px;margin-top:13px}
+.score{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.score span{background:#f4f7f7;border:1px solid var(--line);padding:8px 12px;border-radius:8px;font-size:12px;font-weight:800}
+@media(max-width:650px){header{height:58px}.hero{padding:25px 20px}.panel{padding:18px}.board{grid-template-columns:1fr 1fr;gap:8px}.choice{font-size:11px;padding:10px;min-height:72px}.answers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mark">H₆</span> HÓA HỌC 10</div><a class="back" href="../">← Quay lại bài thuyết trình</a></header>
+<main>
+<section class="hero"><div class="kicker">BÀI 6 · KHU VỰC THỬ THÁCH</div><h1>Hoạt động tương tác</h1><p class="muted">Cùng ôn lại ba khái niệm: điểm chớp cháy, nhiệt độ ngọn lửa và nhiệt độ tự bốc cháy. Hoàn thành trò chơi ghép đôi rồi thử sức với câu hỏi trắc nghiệm nhé!</p><span class="pill">✦ WEBSITE B ĐỘC LẬP</span></section>
+<section class="panel">
+<div class="kicker">01 · MINI GAME</div><h2>Ghép đôi kiến thức!</h2><p class="muted">Chọn một khái niệm ở cột trái, sau đó chọn mô tả phù hợp ở cột phải.</p>
+<div class="board"><div class="col" id="terms">
+<button class="choice" data-pair="flash">Điểm chớp cháy</button><button class="choice" data-pair="flame">Nhiệt độ ngọn lửa</button><button class="choice" data-pair="auto">Nhiệt độ tự bốc cháy</button>
+</div><div class="col" id="defs">
+<button class="choice" data-pair="auto">Tự cháy trong không khí, không cần nguồn lửa.</button><button class="choice" data-pair="flash">Hơi chất cháy gặp nguồn lửa thì bùng cháy.</button><button class="choice" data-pair="flame">Nhiệt độ cao nhất do phản ứng đốt cháy tạo ra.</button>
+</div></div>
+<div class="status" id="matchStatus" aria-live="polite">Đã ghép đúng: 0 / 3 · Bắt đầu nào!</div><button class="action" id="reset">Chơi lại ↻</button>
+</section>
+<section class="panel">
+<div class="kicker">02 · TRẮC NGHIỆM</div><h2>Thử tài cả lớp!</h2><p class="muted">Trả lời lần lượt 3 câu hỏi để kiểm tra mức độ ghi nhớ.</p>
+<div class="question"><h3 id="question"></h3><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="score"><span id="progress">Câu 1 / 3</span><span id="score">Điểm: 0</span></div><button class="action" id="next" disabled>Câu tiếp theo →</button></div>
+</section>
+</main>
+<script>
+let selected=null,count=0;
+function resetMatch(){selected=null;count=0;document.querySelectorAll('.choice').forEach(b=>{b.classList.remove('selected','done');b.disabled=false});document.getElementById('matchStatus').textContent='Đã ghép đúng: 0 / 3 · Bắt đầu nào!'}
+document.getElementById('terms').addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b||b.disabled)return;document.querySelectorAll('#terms .choice').forEach(x=>x.classList.remove('selected'));selected=b.dataset.pair;b.classList.add('selected');document.getElementById('matchStatus').textContent='Đã chọn: '+b.textContent+' · Chọn mô tả tương ứng!'});
+document.getElementById('defs').addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b||b.disabled||!selected)return;if(b.dataset.pair===selected){b.classList.add('done');b.disabled=true;const term=document.querySelector('#terms [data-pair="'+selected+'"]');term.classList.add('done');term.disabled=true;count++;document.getElementById('matchStatus').textContent=count===3?'🎉 Tuyệt vời! Bạn đã ghép đúng cả 3 cặp!':'✓ Chính xác! Đã ghép đúng: '+count+' / 3';selected=null;document.querySelectorAll('#terms .choice').forEach(x=>x.classList.remove('selected'))}else{document.getElementById('matchStatus').textContent='Chưa khớp rồi, thử lại nhé!'}});document.getElementById('reset').addEventListener('click',resetMatch);
+const bank=[
+{q:'Đại lượng nào là nhiệt độ thấp nhất để chất cháy tự cháy trong không khí mà không cần nguồn lửa?',a:['A. Điểm chớp cháy','B. Nhiệt độ ngọn lửa','C. Nhiệt độ tự bốc cháy','D. Nhiệt độ sôi'],c:2,why:'Đúng! Đó là nhiệt độ tự bốc cháy.'},
+{q:'Điểm chớp cháy của chất lỏng liên quan trực tiếp đến yếu tố nào?',a:['A. Hơi chất lỏng gặp nguồn lửa','B. Chất lỏng đông đặc','C. Nhiệt độ ngọn lửa cao nhất','D. Nhiệt độ môi trường'],c:0,why:'Chính xác! Hơi chất lỏng gặp nguồn lửa thì bùng cháy.'},
+{q:'Nhiệt độ ngọn lửa là gì?',a:['A. Nhiệt độ sôi của nhiên liệu','B. Nhiệt độ cao nhất do phản ứng đốt cháy tạo ra','C. Nhiệt độ thấp nhất để tự cháy','D. Nhiệt độ môi trường'],c:1,why:'Chính xác! Đó là nhiệt độ cao nhất tạo ra bởi phản ứng đốt cháy.'}
+];let qi=0,points=0,answered=false;
+function render(){const q=bank[qi];document.getElementById('question').textContent=(qi+1)+'. '+q.q;document.getElementById('answers').innerHTML=q.a.map((v,i)=>'<button class="answer" data-i="'+i+'">'+v+'</button>').join('');document.getElementById('feedback').textContent='';document.getElementById('progress').textContent='Câu '+(qi+1)+' / 3';document.getElementById('score').textContent='Điểm: '+points;document.getElementById('next').disabled=true;document.getElementById('next').textContent=qi===2?'Hoàn thành ↻':'Câu tiếp theo →';answered=false}
+document.getElementById('answers').addEventListener('click',e=>{const b=e.target.closest('.answer');if(!b||answered)return;answered=true;const q=bank[qi],ok=Number(b.dataset.i)===q.c;if(ok)points++;document.querySelectorAll('.answer').forEach((x,i)=>{x.disabled=true;if(i===q.c)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});document.getElementById('feedback').textContent=(ok?'✓ ':'✕ ')+q.why;document.getElementById('score').textContent='Điểm: '+points;document.getElementById('next').disabled=false});
+document.getElementById('next').addEventListener('click',()=>{if(!answered)return;if(qi===2){qi=0;points=0}else qi++;render()});render();
+</script>
+</body></html>
